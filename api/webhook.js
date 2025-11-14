@@ -56,13 +56,12 @@ export default async function handler(req, res) {
       [id]
     );
     if (!exists.length) {
-      // 👉 ESTA É A RESPOSTA QUE PEDISTE PARA “NÃO EXISTE”
       return res.status(200).json({
         fulfillmentText: `Não encontrei o utente ${id}. Confirma o código e tenta novamente.`
       });
     }
 
-    // 4) (resto da tua lógica) — buscar Top 5 e responder
+    // 4) (resto da tua lógica) — Top 5 e responder
     // ... o teu SQL/ordenar/formatar como preferires ...
     // Exemplo mínimo (sem competências, só nome/ID/telefone + score):
     const sql = `
